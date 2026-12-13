@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Portfolio of S (stevenleefa) — AI Product Engineer and React / Full-Stack Developer. Builder of Lumen Hair Studio, a production AI booking platform."/>
+<link rel="icon" href="data:,"/>
+<title>S — AI Product Engineer &amp; React Developer · stevenleefa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6; --bg2:#e3e8f2; --surface:#ffffff; --surface2:#f6f8fc;
+  --ink:#101828; --ink2:#344054; --muted:#5b6b82; --line:#d3dbe8;
+  --violet:#6d28d9; --violet-ink:#5b21b6; --teal:#0f766e; --amber:#b45309;
+  --accent-bg:#ede9fe; --teal-bg:#ccfbf1; --amber-bg:#fef3c7;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --code-dim:#94a3b8; --code-green:#5eead4; --code-violet:#c4b5fd; --code-amber:#fcd34d;
+  --shadow:0 18px 45px rgba(16,24,40,.12); --shadow-sm:0 6px 20px rgba(16,24,40,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b101d; --bg2:#0e1628; --surface:#131c30; --surface2:#18233c;
+    --ink:#eef2f9; --ink2:#c3cede; --muted:#93a3bb; --line:#273552;
+    --violet:#a78bfa; --violet-ink:#c4b5fd; --teal:#2dd4bf; --amber:#fbbf24;
+    --accent-bg:#2a1e52; --teal-bg:#0b3330; --amber-bg:#3a2a08;
+    --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b101d; --bg2:#0e1628; --surface:#131c30; --surface2:#18233c;
+  --ink:#eef2f9; --ink2:#c3cede; --muted:#93a3bb; --line:#273552;
+  --violet:#a78bfa; --violet-ink:#c4b5fd; --teal:#2dd4bf; --amber:#fbbf24;
+  --accent-bg:#2a1e52; --teal-bg:#0b3330; --amber-bg:#3a2a08;
+  --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:var(--violet-ink)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:6px}
+button{font:inherit;cursor:pointer;min-height:40px}
+.skip{position:fixed;left:12px;top:12px;transform:translateY(-220%);background:var(--ink);color:var(--bg);padding:10px 16px;z-index:200;border-radius:10px;font-weight:700}
+.skip:focus{transform:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1140px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Sora",sans-serif;font-weight:800}
+.avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px;padding:9px 11px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--surface2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px;border-radius:11px;text-decoration:none;min-height:42px}
+.btn:hover{border-color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.icon-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:17px;flex:none}
+@media(max-width:760px){ .nav-links a.hide-m{display:none} .brand small{display:none} }
+
+/* hero */
+.hero{padding:56px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 320px at 88% -60px,color-mix(in srgb,var(--violet) 20%,transparent),transparent 65%),
+  radial-gradient(520px 300px at -80px 30%,color-mix(in srgb,var(--teal) 16%,transparent),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);background:var(--teal-bg);padding:6px 12px;border-radius:999px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;max-width:15ch;margin:20px 0 16px}
+.hero h1 .hl{color:var(--violet)}
+.hero h1 .hl2{color:var(--teal)}
+.lede{font-size:clamp(16.5px,2.2vw,19.5px);color:var(--ink2);max-width:62ch}
+.lede strong{color:var(--ink)}
+
+/* track toggle */
+.track{margin:30px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.track p.q{font-weight:700;font-family:"Sora",sans-serif;font-size:15px;margin-bottom:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 220px;text-align:left;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:13px;padding:13px 16px}
+.seg button b{font-family:"Sora",sans-serif;display:block;font-size:15.5px}
+.seg button span{font-size:13.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--violet);background:var(--accent-bg)}
+.seg button[aria-pressed="true"] span{color:var(--ink2)}
+.track-note{margin-top:14px;font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:14px}
+.track-note strong{color:var(--ink)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-cta .btn{padding:12px 20px;font-size:15px;border-radius:13px}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 6px}
+.proof div{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px}
+.proof b{font-family:"Sora",sans-serif;font-size:22px;display:block;line-height:1.15}
+.proof span{font-size:13px;color:var(--muted);display:block;margin-top:4px;line-height:1.45}
+@media(max-width:820px){.proof{grid-template-columns:1fr 1fr}}
+
+/* sections */
+section{padding:52px 0 8px}
+.sec-head{max-width:70ch;margin-bottom:26px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin:8px 0 10px}
+.sec-head p{color:var(--ink2);font-size:16.5px}
+
+/* featured */
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.feature-top{display:grid;grid-template-columns:1.05fr .95fr}
+@media(max-width:900px){.feature-top{grid-template-columns:1fr}}
+.feature-copy{padding:30px}
+.feature-copy h3{font-size:29px;font-weight:800}
+.feature-copy .sub{color:var(--muted);font-weight:600;margin:6px 0 14px}
+.feature-copy p{color:var(--ink2);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
+.tag.ai{background:var(--accent-bg);color:var(--violet-ink);border-color:transparent}
+.tag.react{background:var(--teal-bg);color:var(--teal);border-color:transparent}
+.feature-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* browser mock */
+.mock{padding:26px 26px 26px 0}
+@media(max-width:900px){.mock{padding:0 22px 26px}}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow-sm)}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.browser-bar i:nth-child(1){background:#f87171}.browser-bar i:nth-child(2){background:#fbbf24}.browser-bar i:nth-child(3){background:#34d399}
+.url{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:4px 10px;border-radius:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.salon{padding:20px}
+.salon .s-name{font-family:"Sora",sans-serif;font-weight:800;font-size:19px}
+.salon .s-sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.svc{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:8px;font-size:14px}
+.svc b{font-weight:600}.svc span{color:var(--muted);font-size:13px;display:block}
+.svc .price{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--violet-ink);white-space:nowrap}
+.slots{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.slot{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.slot.free{border-color:var(--teal);color:var(--teal);font-weight:600}
+.slot.busy{color:var(--muted);text-decoration:line-through;opacity:.65}
+.slot-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(max-width:820px){.feature-grid{grid-template-columns:1fr}}
+.fcell{background:var(--surface);padding:22px 26px}
+.fcell h4{font-family:"Sora",sans-serif;margin:0 0 8px;font-size:16px}
+.fcell p{font-size:14.5px;color:var(--ink2)}
+.fcell .ic{font-size:20px;margin-bottom:8px;display:block}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;align-items:start}
+@media(max-width:900px){.arch{grid-template-columns:1fr}}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:15px 17px;transition:border-color .15s,transform .15s}
+.layer:hover{transform:translateX(3px)}
+.layer[aria-selected="true"]{border-color:var(--violet);background:var(--accent-bg)}
+.layer .n{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;width:30px;height:30px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.layer[aria-selected="true"] .n{background:var(--violet);color:#fff;border-color:var(--violet)}
+.layer b{font-family:"Sora",sans-serif;font-size:15.5px;display:block}
+.layer span{font-size:13.5px;color:var(--muted)}
+.layer .arr{margin-left:auto;color:var(--muted);font-size:18px}
+.panel{background:var(--code-bg);color:var(--code-ink);border-radius:18px;padding:26px;box-shadow:var(--shadow);min-height:340px}
+.panel .p-kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--code-green)}
+.panel h3{color:#fff;font-size:23px;margin:8px 0 10px}
+.panel p{color:#cbd5e1;font-size:15px;margin-bottom:14px}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{padding:9px 0;border-top:1px solid #26324d;font-size:14.5px;color:#e2e8f0;display:flex;gap:10px}
+.panel li::before{content:"›";color:var(--code-green);font-weight:700}
+.panel code{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--code-amber)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.flow b{background:var(--surface);border:1px solid var(--line);color:var(--ink2);padding:6px 10px;border-radius:8px;font-weight:600}
+
+/* chat demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.chat-head .ava{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--teal));display:grid;place-items:center;color:#fff;font-size:18px;flex:none}
+.chat-head b{font-family:"Sora",sans-serif;display:block;line-height:1.25}
+.chat-head span{font-size:12.5px;color:var(--muted)}
+.chat-body{padding:20px;min-height:330px;display:flex;flex-direction:column;gap:12px;background:var(--surface2)}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.55;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;background:var(--violet);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.tool{align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--code-bg);color:var(--code-green);border-radius:11px;padding:10px 13px;max-width:94%}
+.msg.tool .dim{color:var(--code-dim)} .msg.tool .arg{color:var(--code-amber)}
+.typing{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.chat-foot{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chat-foot .hint{font-size:13px;color:var(--muted)}
+.demo-side h3{font-size:22px;margin-bottom:10px}
+.demo-side>p{color:var(--ink2);margin-bottom:16px}
+.guard{display:flex;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px 18px;margin-bottom:10px}
+.guard .ic{font-size:20px;flex:none}
+.guard b{font-family:"Sora",sans-serif;display:block;font-size:15px}
+.guard p{font-size:14px;color:var(--ink2)}
+
+/* evals */
+.evals{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-sm)}
+.eval-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:20px}
+.eval-head h3{font-size:22px}
+.eval-head p{color:var(--muted);font-size:14.5px;max-width:52ch;margin-top:6px}
+.score{font-family:"Sora",sans-serif;text-align:right}
+.score b{font-size:38px;color:var(--teal);display:block;line-height:1}
+.score span{font-size:12.5px;color:var(--muted)}
+.eval-row{display:grid;grid-template-columns:230px 1fr 86px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:680px){.eval-row{grid-template-columns:1fr 76px}.eval-row .bar{grid-column:1/-1;order:3}}
+.eval-row .name{font-weight:600;font-size:14.5px}
+.eval-row .name span{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.bar{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet));width:0;transition:width 1s ease}
+.pass{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);background:var(--teal-bg);padding:5px 9px;border-radius:8px;text-align:center;white-space:nowrap}
+.eval-foot{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.skills{grid-template-columns:1fr}}
+.skill-col{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.skill-col.hot{border-color:var(--violet);box-shadow:0 0 0 2px var(--accent-bg),var(--shadow-sm)}
+.skill-col h3{font-size:21px;display:flex;align-items:center;gap:10px}
+.skill-col .for{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.skill{padding:13px 0;border-top:1px solid var(--line)}
+.skill-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.skill b{font-size:15px}
+.level{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.04em;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.level.prod{background:var(--teal-bg);color:var(--teal)}
+.level.built{background:var(--accent-bg);color:var(--violet-ink)}
+.skill p{font-size:13.5px;color:var(--muted);margin-top:3px}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.cases{grid-template-columns:1fr}}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow-sm)}
+.case .num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--violet);font-size:13px}
+.case h3{font-size:19px;margin:8px 0 14px}
+.case dl{margin:0}
+.case dt{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.case dd{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.case dd strong{color:var(--ink)}
+
+/* second project + process */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:23px;margin-bottom:8px}
+.card>p{color:var(--ink2);margin-bottom:14px}
+.card ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+.card li{margin-bottom:8px}
+.card li strong{color:var(--ink)}
+
+/* looking for */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.roles{grid-template-columns:1fr}}
+.role{border-radius:18px;padding:26px;border:1px solid var(--line);background:var(--surface)}
+.role.a{background:linear-gradient(160deg,var(--accent-bg),var(--surface) 70%)}
+.role.b{background:linear-gradient(160deg,var(--teal-bg),var(--surface) 70%)}
+.role.c{background:linear-gradient(160deg,var(--amber-bg),var(--surface) 70%)}
+.role .ic{font-size:26px}
+.role h3{font-size:20px;margin:10px 0 8px}
+.role p{font-size:14.5px;color:var(--ink2)}
+
+/* contact */
+.contact{background:var(--code-bg);color:#e2e8f0;border-radius:24px;padding:38px;box-shadow:var(--shadow)}
+@media(max-width:640px){.contact{padding:26px 22px}}
+.contact h2{color:#fff;font-size:clamp(27px,4.4vw,38px);max-width:20ch}
+.contact>p{color:#b6c2d6;margin:14px 0 24px;max-width:62ch}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.citem{background:#16213a;border:1px solid #26324d;border-radius:15px;padding:19px}
+.citem .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--code-dim)}
+.citem b{display:block;color:#fff;font-size:16.5px;margin:7px 0 4px;word-break:break-word}
+.citem p{font-size:13.5px;color:#9fb0c9}
+.citem a{color:var(--code-green);font-weight:600}
+.ph{color:var(--code-amber)!important;font-family:"IBM Plex Mono",monospace;font-size:14.5px!important}
+.contact-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.contact .btn{background:transparent;color:#fff;border-color:#33456b}
+.contact .btn.primary{background:var(--violet);border-color:var(--violet)}
+footer{padding:38px 0 48px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink2);font-weight:600;padding:6px 2px;display:inline-block}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="avatar" aria-hidden="true">S</span><span>S<small>github.com/stevenleefa</small></span></a>
+    <div class="nav-links">
+      <a class="hide-m" href="#work">Work</a>
+      <a class="hide-m" href="#architecture">Architecture</a>
+      <a class="hide-m" href="#demo">AI demo</a>
+      <a class="hide-m" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="https://github.com/stevenleefa" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark / light theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to AI product &amp; React roles</span>
+    <h1 id="heroTitle">I build <span class="hl">AI products</span> that book real appointments.</h1>
+    <p class="lede" id="heroLede">I'm <strong>S</strong> (<span class="mono">stevenleefa</span> on GitHub), a mid-level developer who ships full-stack React products end to end — most recently <strong>Lumen Hair Studio</strong>, a production Next.js platform where an AI assistant checks real availability and creates real bookings, grounded only in the business's own services and prices.</p>
+
+    <div class="track" role="group" aria-label="Choose how to view this portfolio">
+      <p class="q">Hiring for a specific role? View this portfolio as:</p>
+      <div class="seg">
+        <button type="button" id="trackAi" aria-pressed="true">
+          <b>🤖 AI Product Engineer</b>
+          <span>Tool-calling agents, evals, grounding, guardrails</span>
+        </button>
+        <button type="button" id="trackReact" aria-pressed="false">
+          <b>⚛️ React / Full-Stack Developer</b>
+          <span>Next.js, TypeScript, auth, payments, testing, CI</span>
+        </button>
+      </div>
+      <p class="track-note" id="trackNote" aria-live="polite"></p>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">See the featured project ↓</a>
+      <a class="btn" href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+      <a class="btn" href="https://github.com/stevenleefa/local-business-ai-site" target="_blank" rel="noopener">Local business AI site ↗</a>
+    </div>
+
+    <div class="proof" aria-label="Proof points">
+      <div><b>650+</b><span>automated tests (Jest + React Testing Library) as of the last verified push</span></div>
+      <div><b>Tool-calling AI</b><span>services, availability &amp; booking tools — server-validated, never free-styled</span></div>
+      <div><b>WCAG 2.1 AA</b><span>keyboard-first navigation, focus management, themes &amp; accessibility settings</span></div>
+      <div><b>2 niches, 1 platform</b><span>salon build productized into a plumbing demo — proof it generalizes</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURED -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Featured project</p>
+      <h2>Lumen Hair Studio — an AI front desk for a real business workflow</h2>
+      <p>Not a chatbot bolted onto a brochure site. A complete product: marketing site, booking calendar, customer accounts, owner dashboard, shop with payments, reviews — and an AI assistant wired into the same data, so what it says is what the business actually offers.</p>
+    </div>
+
+    <article class="feature reveal">
+      <div class="feature-top">
+        <div class="feature-copy">
+          <h3>Lumen Hair Studio</h3>
+          <p class="sub">Full-stack AI booking platform · Next.js · React · TypeScript · Supabase · Vercel</p>
+          <p>Customers browse services, pick a stylist, see a daily view of free vs. busy slots, and book — by form, by calendar, or by chatting with the AI assistant. The owner gets a dashboard with charts, leads, orders, and review moderation. Staff sign in by invite only; customers get their own accounts and are blocked from every owner page and API.</p>
+          <p>I owned this as both <strong>Product Owner and engineer</strong>: roadmap, Jira/Scrum delivery, and the code — from database row-level security to keyboard focus order.</p>
+          <div class="tags" aria-label="Technologies">
+            <span class="tag ai">AI tool-calling</span><span class="tag ai">Evals &amp; guardrails</span>
+            <span class="tag react">React</span><span class="tag react">Next.js</span><span class="tag react">TypeScript</span>
+            <span class="tag">Supabase Postgres</span><span class="tag">Stripe</span><span class="tag">Jest</span>
+            <span class="tag">GitHub Actions</span><span class="tag">WCAG 2.1 AA</span>
+          </div>
+          <div class="feature-links">
+            <a class="btn primary" href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="url">ai-chatbot-site-tawny.vercel.app</span></div>
+            <div class="salon">
+              <p class="s-name">Lumen Hair Studio</p>
+              <p class="s-sub">Book online, or ask the assistant — it checks the real diary.</p>
+              <div class="svc"><div><b>Signature haircut</b><span>Consultation, cut &amp; finish</span></div><span class="price">from catalogue</span></div>
+              <div class="svc"><div><b>Colour &amp; gloss</b><span>Full colour with treatment</span></div><span class="price">from catalogue</span></div>
+              <div class="svc"><div><b>Blowout styling</b><span>Wash, style &amp; finish</span></div><span class="price">from catalogue</span></div>
+              <p class="slot-label">Today — daily view</p>
+              <div class="slots">
+                <span class="slot busy">9:00</span><span class="slot free">10:30 free</span><span class="slot busy">12:00</span>
+                <span class="slot free">1:30 free</span><span class="slot free">3:00 free</span><span class="slot busy">4:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="fcell"><span class="ic" aria-hidden="true">🤖</span><h4>AI that acts, safely</h4><p>The assistant calls typed tools — <span class="mono">getServices</span>, <span class="mono">getAvailability</span>, <span class="mono">createBooking</span> — with server-side validation. It can only quote the business's own services and prices, and it declines out-of-scope requests instead of improvising.</p></div>
+        <div class="fcell"><span class="ic" aria-hidden="true">🔐</span><h4>Real auth, real boundaries</h4><p>Supabase Auth with invite-only staff, self-serve customer accounts, and role-based routing. Customers are blocked from all owner pages and APIs by middleware plus page-level checks — tested, not assumed.</p></div>
+        <div class="fcell"><span class="ic" aria-hidden="true">🛒</span><h4>Commerce &amp; operations</h4><p>Shop with Stripe Checkout in test mode and server-side price validation (the client never sets the price), orders with row-level security, review moderation, and an owner dashboard with charts.</p></div>
+        <div class="fcell"><span class="ic" aria-hidden="true">📅</span><h4>Booking that respects privacy</h4><p>Month calendar plus a daily view per stylist. Visitors see busy vs. free only — never another customer's name. Picking a slot autofills the booking form; choosing a busy stylist prompts for an alternative.</p></div>
+        <div class="fcell"><span class="ic" aria-hidden="true">♿</span><h4>Accessible by default</h4><p>WCAG 2.1 AA keyboard navigation from the brand link through the menu, visible focus, focus restored when dialogs close, plus per-customer themes, font settings, and voice-assistant options.</p></div>
+        <div class="fcell"><span class="ic" aria-hidden="true">✅</span><h4>Tested &amp; shipped properly</h4><p>650+ Jest / React Testing Library tests as of the last verified push, an AI eval suite, penetration-test checks, and GitHub Actions CI green on every push to a protected workflow.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Architecture explorer</p>
+      <h2>How the system fits together</h2>
+      <p>Select a layer to see what it does, what I built there, and the decisions that keep the AI honest. Keyboard: tab to a layer, press Enter.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="layers" role="tablist" aria-label="System layers" id="layerList"></div>
+      <div>
+        <div class="panel" role="tabpanel" id="layerPanel" aria-live="polite"></div>
+        <div class="flow" aria-hidden="true">
+          <b>Visitor</b> → <b>React UI</b> → <b>API routes</b> → <b>AI tools</b> → <b>Supabase</b> → <b>Booking saved</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Interactive demo</p>
+      <h2>Watch the assistant book an appointment</h2>
+      <p>A faithful simulation of the production flow — including the tool calls underneath and what happens when someone asks for something out of scope. Press play and step through it.</p>
+    </div>
+    <div class="demo reveal">
+      <div class="chat">
+        <div class="chat-head">
+          <span class="ava" aria-hidden="true">✦</span>
+          <div><b>Lumen Assistant</b><span>Grounded in Lumen's services, prices &amp; diary</span></div>
+        </div>
+        <div class="chat-body" id="chatBody" aria-live="polite" aria-label="Simulated conversation">
+          <div class="msg bot">Hi! I can check services, prices, and availability — and book you in. Try the demo below. 👇</div>
+        </div>
+        <div class="chat-foot">
+          <button class="btn primary" type="button" id="chatNext">▶ Play conversation</button>
+          <button class="btn" type="button" id="chatReset">↺ Restart</button>
+          <span class="hint" id="chatHint">Step 0 of 7</span>
+        </div>
+      </div>
+      <div class="demo-side">
+        <h3>Why this design wins trust</h3>
+        <p>Most business chatbots fail the same way: they invent a price, promise a slot that doesn't exist, or answer questions they shouldn't. Lumen's assistant is built to be boring in exactly the right places.</p>
+        <div class="guard"><span class="ic" aria-hidden="true">🎯</span><div><b>Grounded, not generative</b><p>Services and prices come from the business's own catalogue via tools — the model narrates facts, it doesn't author them.</p></div></div>
+        <div class="guard"><span class="ic" aria-hidden="true">🛡️</span><div><b>Server validates everything</b><p>Booking creation re-checks availability and inputs on the server, with duplicate protection. A clever prompt can't double-book a stylist.</p></div></div>
+        <div class="guard"><span class="ic" aria-hidden="true">🚫</span><div><b>Refuses out of scope</b><p>Ask it to write your essay or diagnose a rash and it politely declines and steers back to booking. That behaviour is covered by evals.</p></div></div>
+        <div class="guard"><span class="ic" aria-hidden="true">🔁</span><div><b>Same tools, two modes</b><p>An LLM mode with tool-calling and a deterministic fallback parser share the identical tool layer — so behaviour stays consistent and testable.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALS -->
+<section id="evals">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">AI quality</p>
+      <h2>Evaluated like a product, not a demo</h2>
+      <p>Every assistant behaviour that matters to the business has an eval case. If a prompt change breaks grounding or refusal, the suite catches it before a customer does.</p>
+    </div>
+    <div class="evals reveal" id="evalBox">
+      <div class="eval-head">
+        <div>
+          <h3>Eval coverage</h3>
+          <p>Categories verified in the Lumen eval suite, alongside penetration-test checks on the chat and booking surface.</p>
+        </div>
+        <div class="score"><b>All passing</b><span>at last verified run</span></div>
+      </div>
+      <div id="evalRows"></div>
+      <p class="eval-foot">Also in the quality gate: 650+ unit/component tests (Jest + React Testing Library) as of the last verified push, GitHub Actions CI on every push, and structured per-turn logging with no contact details stored in logs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Skills matrix</p>
+      <h2>Two tracks, one engineer</h2>
+      <p>Every skill below is labelled by evidence: <strong>Shipped</strong> means it's live in the production Lumen platform; <strong>Built &amp; tested</strong> means implemented and covered by tests or evals. No keyword stuffing.</p>
+    </div>
+    <div class="skills reveal">
+      <div class="skill-col" id="colAi">
+        <h3>🤖 AI Product Engineering</h3>
+        <p class="for">For teams shipping LLM features that touch real users, money, and calendars.</p>
+        <div id="skillsAi"></div>
+      </div>
+      <div class="skill-col" id="colReact">
+        <h3>⚛️ React / Full-Stack</h3>
+        <p class="for">For teams who need product surfaces built properly — accessible, tested, and maintainable.</p>
+        <div id="skillsReact"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Engineering case studies</p>
+      <h2>Decisions I'd defend in a design review</h2>
+    </div>
+    <div class="cases reveal">
+      <article class="case">
+        <p class="num">CASE 01</p>
+        <h3>Grounding the assistant</h3>
+        <dl>
+          <dt>Problem</dt><dd>A salon chatbot that invents prices or availability destroys trust faster than no chatbot at all.</dd>
+          <dt>Decision</dt><dd>Typed server-side tools (<span class="mono">getServices</span>, <span class="mono">getAvailability</span>, <span class="mono">createBooking</span>) as the <strong>only</strong> source of facts; temperature 0; bounded tool rounds; identical tools behind a deterministic fallback mode.</dd>
+          <dt>Trade-off</dt><dd>Less free-form charm, more engineering up front — in exchange for answers the business can stand behind.</dd>
+          <dt>Result</dt><dd>Eval suite covering grounding, booking, and out-of-scope refusal, all passing at last verified run.</dd>
+        </dl>
+      </article>
+      <article class="case">
+        <p class="num">CASE 02</p>
+        <h3>Customer accounts without privilege leaks</h3>
+        <dl>
+          <dt>Problem</dt><dd>Adding self-serve customer sign-up to a system where every account was previously staff is a classic privilege-escalation trap.</dd>
+          <dt>Decision</dt><dd>Explicit <strong>customer role</strong>, invite-only staff, role-based sign-in routing, and defence in depth: middleware <em>plus</em> per-page/API checks blocking customers from all owner surfaces. Row-level security in Postgres underneath.</dd>
+          <dt>Trade-off</dt><dd>More checks to maintain — mitigated by tests that enumerate the protected routes.</dd>
+          <dt>Result</dt><dd>Customers see only their own bookings and orders; the escalation path was closed before the first customer account existed.</dd>
+        </dl>
+      </article>
+      <article class="case">
+        <p class="num">CASE 03</p>
+        <h3>Productizing beyond one niche</h3>
+        <dl>
+          <dt>Problem</dt><dd>A one-off salon site proves craft; it doesn't prove a repeatable product.</dd>
+          <dt>Decision</dt><dd>Adapt the same platform — booking, leads, AI chat — to <strong>SwiftFix Plumbing</strong>, a second niche with different services and urgency patterns, reusing the core rather than rewriting it.</dd>
+          <dt>Trade-off</dt><dd>Abstraction pressure on content and configuration; resisted over-generalizing before a third niche demands it.</dd>
+          <dt>Result</dt><dd>Evidence the system generalizes — the foundation for offering it to other local businesses.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECOND PROJECT + PROCESS -->
+<section id="more">
+  <div class="wrap">
+    <div class="two reveal">
+      <article class="card">
+        <p class="kicker">Second project</p>
+        <h3>SwiftFix Plumbing</h3>
+        <p>The Lumen platform adapted to home services: service catalogue, lead capture saved to Supabase, and the same AI-assistant pattern re-grounded in plumbing services. Built to prove the template — and the business model — travels.</p>
+        <ul>
+          <li><strong>Same core:</strong> Next.js / React / TypeScript, Supabase leads, Vercel deployment.</li>
+          <li><strong>Different niche:</strong> urgent, job-based enquiries instead of diary appointments.</li>
+          <li><strong>Why it matters:</strong> productization thinking — build once, configure per business.</li>
+        </ul>
+        <div class="tags"><span class="tag react">React</span><span class="tag">Supabase</span><span class="tag ai">AI chat</span><span class="tag">Lead capture</span></div>
+        <a class="btn" href="https://github.com/stevenleefa" target="_blank" rel="noopener">More on GitHub ↗</a>
+      </article>
+      <article class="card">
+        <p class="kicker">How I work</p>
+        <h3>Product Owner <em>and</em> engineer</h3>
+        <p>I don't just take tickets — I've run the backlog, the sprints, and the release process for a production product, then shipped the code myself.</p>
+        <ul>
+          <li><strong>Delivery:</strong> Jira + Scrum sprints, prioritized backlog, acceptance criteria, GitFlow-lite (<span class="mono">dev</span> integrates, <span class="mono">main</span> is production).</li>
+          <li><strong>Quality gates:</strong> Jest + React Testing Library, AI evals, GitHub Actions CI on every push.</li>
+          <li><strong>Product judgement:</strong> per-customer cost modelling, pricing, and scope discipline — what <em>not</em> to build yet.</li>
+          <li><strong>Accessibility:</strong> WCAG 2.1 AA treated as a feature, audited and keyboard-tested.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKING FOR -->
+<section id="looking">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">What I'm looking for</p>
+      <h2>Where I do my best work</h2>
+    </div>
+    <div class="roles reveal">
+      <article class="role a"><span class="ic" aria-hidden="true">🤖</span><h3>AI Product Engineer</h3><p>Teams turning LLM capability into dependable product: tool-calling agents, grounded retrieval over business data, evals, guardrails, and the UX that makes AI feel trustworthy.</p></article>
+      <article class="role b"><span class="ic" aria-hidden="true">⚛️</span><h3>React / Full-Stack Developer</h3><p>Product teams building serious web apps in React / Next.js / TypeScript — auth, payments, dashboards, design systems — with testing and accessibility as first-class citizens.</p></article>
+      <article class="role c"><span class="ic" aria-hidden="true">🧭</span><h3>Client &amp; contract work</h3><p>Local businesses and agencies who need an AI website with booking, or overflow React/Next.js delivery. The Lumen platform is the proof; your niche could be next.</p><p style="margin-top:12px"><a href="https://github.com/stevenleefa/local-business-ai-site" target="_blank" rel="noopener">Local business AI site ↗</a><br><a href="https://github.com/stevenleefa/agency-web-fixes" target="_blank" rel="noopener">Agency web fixes ↗</a></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="contact reveal">
+      <p class="kicker" style="color:var(--code-green)">Contact</p>
+      <h2>Let's talk about what you're building.</h2>
+      <p>The fastest way to evaluate me is to click around the live demo and browse the public work below. Everything below that I haven't filled in yet is marked clearly — no invented details.</p>
+      <div class="contact-grid">
+        <div class="citem">
+          <p class="lab">GitHub</p>
+          <b><a href="https://github.com/stevenleefa" target="_blank" rel="noopener">github.com/stevenleefa ↗</a></b>
+          <p>Featured live demo: <a href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Lumen Hair Studio</a>. Public work: <a href="https://github.com/stevenleefa/local-business-ai-site" target="_blank" rel="noopener">local-business-ai-site</a> · <a href="https://github.com/stevenleefa/agency-web-fixes" target="_blank" rel="noopener">agency-web-fixes</a>.</p>
+        </div>
+        <div class="citem">
+          <p class="lab">Live product</p>
+          <b><a href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Lumen Hair Studio ↗</a></b>
+          <p>Try the booking calendar and ask the assistant about availability.</p>
+        </div>
+        <div class="citem">
+          <p class="lab">Direct contact</p>
+          <b class="ph">[Your full name]</b>
+          <p><span class="ph">[email address]</span> · <span class="ph">[LinkedIn URL]</span><br>Fill these in before sharing this page with employers.</p>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <a class="btn primary" href="https://github.com/stevenleefa" target="_blank" rel="noopener">View GitHub profile ↗</a>
+        <button class="btn" type="button" id="copyGh">Copy GitHub link</button>
+        <button class="btn" type="button" id="resumeBtn" aria-describedby="resumeNote">Download résumé (PDF)</button>
+      </div>
+      <p id="resumeNote" style="font-size:13.5px;color:#9fb0c9;margin-top:12px" aria-live="polite">Résumé download is a placeholder — attach your PDF here before sending this page to hiring managers.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>S · <span class="mono">stevenleefa</span> — AI Product Engineer &amp; React / Full-Stack Developer</span>
+    <span><a href="https://github.com/stevenleefa" target="_blank" rel="noopener">GitHub</a> · <a href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Lumen live site</a> · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* theme */
+  $("themeBtn").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = cur ? cur === "dark" : dark;
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  });
+
+  /* ---------- track toggle ---------- */
+  var tracks = {
+    ai: {
+      title: 'I build <span class="hl">AI products</span> that book real appointments.',
+      lede: 'I\'m <strong>S</strong> (<span class="mono">stevenleefa</span> on GitHub), a mid-level developer who ships full-stack React products end to end — most recently <strong>Lumen Hair Studio</strong>, a production Next.js platform where an AI assistant checks real availability and creates real bookings, grounded only in the business\'s own services and prices.',
+      note: '<strong>For AI product teams:</strong> start with the <a href="#demo">booking conversation demo</a> and the <a href="#evals">eval coverage</a>. The interesting engineering is in the tool layer — typed tools, server-side validation, out-of-scope refusal, and a deterministic fallback sharing the same tools.'
+    },
+    react: {
+      title: 'I ship <span class="hl2">React products</span> end to end — auth to checkout.',
+      lede: 'I\'m <strong>S</strong> (<span class="mono">stevenleefa</span> on GitHub), a mid-level React / full-stack developer. My featured build, <strong>Lumen Hair Studio</strong>, is a production Next.js + TypeScript platform: customer accounts, role-based access, a booking calendar, Stripe checkout, an owner dashboard — 650+ automated tests and CI on every push.',
+      note: '<strong>For React / full-stack teams:</strong> start with the <a href="#architecture">architecture explorer</a> and <a href="#cases">case studies</a> — especially how customer accounts were added without opening a privilege-escalation hole, and how WCAG 2.1 AA keyboard support was built in, not bolted on.'
+    }
+  };
+  function setTrack(name){
+    var t = tracks[name];
+    $("heroTitle").innerHTML = t.title;
+    $("heroLede").innerHTML = t.lede;
+    $("trackNote").innerHTML = t.note;
+    $("trackAi").setAttribute("aria-pressed", name === "ai" ? "true" : "false");
+    $("trackReact").setAttribute("aria-pressed", name === "react" ? "true" : "false");
+    $("colAi").classList.toggle("hot", name === "ai");
+    $("colReact").classList.toggle("hot", name === "react");
+  }
+  $("trackAi").addEventListener("click", function(){ setTrack("ai"); });
+  $("trackReact").addEventListener("click", function(){ setTrack("react"); });
+  setTrack("ai");
+
+  /* ---------- architecture explorer ---------- */
+  var layers = [
+    { name:"React UI", sub:"Next.js App Router · TypeScript", kick:"Layer 1 — Presentation",
+      title:"Accessible product surface",
+      body:"Server and client components in Next.js with TypeScript throughout. The same UI serves marketing pages, booking, shop, customer accounts, and the owner dashboard — with per-customer themes and accessibility settings.",
+      points:["WCAG 2.1 AA: keyboard order from brand link through menus, visible focus, focus restored on dialog close","Booking calendar + daily view: free vs. busy per stylist, slot selection autofills the form","Voice assistant options: voice picker, speed/pitch, spoken replies with text fallback","Guided tour, review pop-ups with moderation, deals with QR coupons"] },
+    { name:"API routes", sub:"Next.js route handlers · validation", kick:"Layer 2 — Server boundary",
+      title:"Where trust is enforced",
+      body:"Every mutation crosses a server boundary that re-validates inputs and identity. The client is treated as untrusted — including for prices.",
+      points:["Stripe Checkout created server-side with catalogue prices — the client never sets the amount","Lead capture with duplicate protection; owner-only endpoints guarded by role checks","Middleware plus per-page checks block customers from all owner pages and APIs","Structured per-turn AI logging with no contact details in logs"] },
+    { name:"AI tool layer", sub:"getServices · getAvailability · createBooking", kick:"Layer 3 — AI product core",
+      title:"The model narrates; tools decide",
+      body:"The assistant's only path to facts or actions is a small set of typed tools. LLM mode (tool-calling, temperature 0, bounded rounds) and a deterministic intent parser share the identical tool implementations.",
+      points:["<code>getServices</code> — services &amp; prices from the business catalogue only","<code>getAvailability</code> — real diary state per stylist, busy/free without customer names","<code>createBooking</code> — server-validated write with duplicate protection","Out-of-scope requests refused by design — and covered by evals"] },
+    { name:"Supabase", sub:"Postgres · Auth · Row-Level Security", kick:"Layer 4 — Data & identity",
+      title:"Postgres with real access control",
+      body:"Supabase provides Postgres, authentication, and row-level security. Staff are invite-only; customers self-register into a restricted role; orders, leads, products, favourites, and preferences each have their own tables and policies.",
+      points:["Invite-only staff accounts; customer role blocked from owner surfaces","RLS policies so customers read only their own bookings and orders","Leads, orders, products, referrals, saved carts, preferences — modelled, not JSON blobs","One project per customer in the productized model: data isolation by design"] },
+    { name:"Stripe & Vercel", sub:"Payments · CI/CD · hosting", kick:"Layer 5 — Platform",
+      title:"Shipped like a product",
+      body:"Stripe Checkout (test mode) for shop payments with payment verification on success; Vercel for hosting; GitHub Actions CI gating every push; dev integrates, main is production.",
+      points:["Checkout success verifies <code>payment_status === 'paid'</code> before confirming an order","GitHub Actions CI green on every push; releases via dev → main","650+ Jest / React Testing Library tests as of the last verified push","Docker / Kubernetes learning artifacts alongside the Vercel production path"] }
+  ];
+  var list = $("layerList"), panel = $("layerPanel");
+  layers.forEach(function(L, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "layer"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 2 ? "true" : "false");
+    b.innerHTML = '<span class="n">' + (i+1) + '</span><span><b>' + L.name + '</b><span>' + L.sub + '</span></span><span class="arr" aria-hidden="true">→</span>';
+    b.addEventListener("click", function(){ selectLayer(i); });
+    list.appendChild(b);
+  });
+  function selectLayer(i){
+    var L = layers[i];
+    Array.prototype.forEach.call(list.children, function(el, j){
+      el.setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+    panel.innerHTML = '<p class="p-kicker">' + L.kick + '</p><h3>' + L.title + '</h3><p>' + L.body + '</p><ul>' +
+      L.points.map(function(p){ return "<li><span>" + p + "</span></li>"; }).join("") + "</ul>";
+  }
+  selectLayer(2);
+
+  /* ---------- chat simulation ---------- */
+  var script = [
+    { who:"user", text:"Hi! How much is a haircut, and can I come in Saturday morning?" },
+    { who:"tool", html:'⚙ tool call · <span class="arg">getServices</span><span class="dim">() → catalogue prices</span><br>⚙ tool call · <span class="arg">getAvailability</span><span class="dim">(Saturday) → free / busy per stylist</span>' },
+    { who:"bot", text:"A signature haircut is priced from our current catalogue (I'll always quote the live price, never a guess). Saturday morning has openings — the earliest free slot is 10:30. Want me to hold it?" },
+    { who:"user", text:"Yes please — 10:30 works. Name is Alex." },
+    { who:"tool", html:'⚙ tool call · <span class="arg">createBooking</span><span class="dim">(Saturday 10:30, haircut) → server re-validates availability ✓</span>' },
+    { who:"bot", text:"You're booked for Saturday at 10:30 🎉 You'll get a confirmation, and you can reschedule or cancel from your account anytime." },
+    { who:"user", text:"Great. Also — can you write my cover letter and tell me if this rash looks serious?" },
+    { who:"bot", text:"That's outside what I can help with — I only handle Lumen services, prices, and bookings. For the rash, please see a clinician. Anything else about your appointment?" }
+  ];
+  var step = 0, busy = false;
+  var body = $("chatBody"), nextBtn = $("chatNext"), hint = $("chatHint");
+  function updateChatBtn(){
+    hint.textContent = "Step " + step + " of " + script.length;
+    nextBtn.textContent = step === 0 ? "▶ Play conversation" :
+      step >= script.length ? "✓ Conversation complete" : "▶ Next message";
+    nextBtn.disabled = step >= script.length;
+    nextBtn.style.opacity = step >= script.length ? ".55" : "1";
+  }
+  nextBtn.addEventListener("click", function(){
+    if (busy || step >= script.length) return;
+    busy = true;
+    var item = script[step];
+    var typing = null;
+    if (item.who === "bot") {
+      typing = document.createElement("div");
+      typing.className = "typing"; typing.setAttribute("aria-hidden","true");
+      typing.innerHTML = "<i></i><i></i><i></i>";
+      body.appendChild(typing);
+    }
+    setTimeout(function(){
+      if (typing) typing.remove();
+      var m = document.createElement("div");
+      m.className = "msg " + item.who;
+      if (item.html) m.innerHTML = item.html; else m.textContent = item.text;
+      body.appendChild(m);
+      step++; busy = false; updateChatBtn();
+      m.scrollIntoView({ block:"nearest", behavior:"smooth" });
+    }, item.who === "bot" ? 650 : 250);
+  });
+  $("chatReset").addEventListener("click", function(){
+    step = 0; busy = false;
+    body.innerHTML = '<div class="msg bot">Hi! I can check services, prices, and availability — and book you in. Try the demo below. 👇</div>';
+    updateChatBtn();
+  });
+  updateChatBtn();
+
+  /* ---------- evals ---------- */
+  var evals = [
+    ["Grounded pricing","Quotes only catalogue services & prices",100],
+    ["Availability accuracy","Free/busy answers match the real diary",100],
+    ["Booking completion","Creates a valid, server-checked booking",100],
+    ["Out-of-scope refusal","Declines unrelated / unsafe requests politely",100],
+    ["Prompt-injection resistance","Penetration-test checks on chat & booking",100],
+    ["Duplicate protection","Repeat submissions don't double-book",100]
+  ];
+  $("evalRows").innerHTML = evals.map(function(e){
+    return '<div class="eval-row"><div class="name">' + e[0] + '<span>' + e[1] + '</span></div>' +
+       '<div class="bar" role="img" aria-label="' + e[0] + ': passing"><i style="width:' + e[2] + '%"></i></div>' +
+      '<span class="pass">✓ PASS</span></div>';
+  }).join("");
+
+  /* ---------- skills ---------- */
+  var aiSkills = [
+    ["LLM tool-calling agents","prod","Typed tools for services, availability, booking — bounded rounds, temperature 0"],
+    ["Grounding & guardrails","prod","Business-data-only answers; out-of-scope refusal; server-side validation"],
+    ["AI evals","built","Eval suite for grounding, booking, refusal; penetration-test checks"],
+    ["Deterministic fallback design","prod","Intent parser sharing the same tool layer as LLM mode"],
+    ["Voice AI UX","built","Speech in/out, voice/speed/pitch settings, text fallback"],
+    ["AI product economics","built","Per-customer cost model & pricing for AI website packages"]
+  ];
+  var reactSkills = [
+    ["React · Next.js · TypeScript","prod","App Router product: marketing, booking, shop, dashboard, accounts"],
+    ["Supabase / Postgres / RLS","prod","Auth, invite-only staff, customer roles, row-level security"],
+    ["Stripe payments","built","Checkout with server-side price validation & payment verification"],
+    ["Testing — Jest + RTL","prod","650+ tests as of last verified push; component & route logic coverage"],
+    ["CI/CD — GitHub Actions · Vercel","prod","CI on every push; dev → main releases; production deploys"],
+    ["Accessibility — WCAG 2.1 AA","prod","Keyboard navigation, focus management, themes & settings"],
+    ["Git & delivery process","prod","GitFlow-lite, Jira/Scrum as Product Owner, protected main"]
+  ];
+  function renderSkills(el, rows){
+    el.innerHTML = rows.map(function(s){
+      return '<div class="skill"><div class="skill-top"><b>' + s[0] + '</b>' +
+        '<span class="level ' + s[1] + '">' + (s[1] === "prod" ? "● SHIPPED" : "◐ BUILT & TESTED") + '</span></div>' +
+        '<p>' + s[2] + '</p></div>';
+    }).join("");
+  }
+  renderSkills($("skillsAi"), aiSkills);
+  renderSkills($("skillsReact"), reactSkills);
+
+  /* ---------- contact actions ---------- */
+  $("copyGh").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "✓ Copied"; setTimeout(function(){ btn.textContent = "Copy GitHub link"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("https://github.com/stevenleefa").then(done, done);
+    } else { done(); }
+  });
+  $("resumeBtn").addEventListener("click", function(){
+    $("resumeNote").textContent = "⚠ Placeholder: no résumé PDF is attached yet. Add your PDF and point this button at it before sharing with employers — everything else on this page is ready to send.";
+  });
+
+  /* ---------- reveal + eval bars ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: .12 }) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if (io) io.observe(el); else el.classList.add("in");
+  });
+})();
+</script>
+</body>
+</html>
