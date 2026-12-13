@@ -336,6 +336,114 @@ footer ul a:hover{color:var(--violet-ink);text-decoration:underline}
 footer ul a.active{color:var(--violet-ink)}
 .foot-base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);font-size:13.5px}
 .foot-base a{color:var(--ink2);font-weight:600;padding:6px 2px;display:inline-block}
+
+/* ---------- looping page visualizations (GIF-style, pure CSS) ---------- */
+.viz{margin:28px 0 6px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--surface),var(--accent-bg));box-shadow:var(--shadow-sm)}
+.viz.dark{background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#26324d;color:#e2e8f0}
+.viz-scene{position:relative;aspect-ratio:3.7/1;min-height:190px;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,34px);padding:26px clamp(16px,4vw,44px) 44px;flex-wrap:wrap;overflow:hidden}
+.viz figcaption{display:flex;align-items:center;gap:9px;padding:11px 18px;border-top:1px solid var(--line);background:var(--surface);font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.viz.dark figcaption{background:#0b1224;border-top-color:#26324d;color:#94a3b8}
+.viz figcaption .play{width:0;height:0;border-left:8px solid var(--teal);border-top:5px solid transparent;border-bottom:5px solid transparent;flex:none}
+.va{animation:vizIn 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+@keyframes vizIn{0%{opacity:0;transform:translateY(14px) scale(.96)}7%,87%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px) scale(.98)}}
+.v-arrow{font-size:22px;color:var(--muted);flex:none;animation:vizNudge 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+@keyframes vizNudge{0%,100%{opacity:.25;transform:translateX(-3px)}18%,82%{opacity:1;transform:none}}
+.v-bubble{max-width:250px;padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.45;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.v-bubble.me{background:var(--violet);color:#fff;border-color:var(--violet);border-bottom-right-radius:5px;margin-left:auto}
+.v-bubble.ai{border-bottom-left-radius:5px}
+.v-chat{display:flex;flex-direction:column;gap:10px;width:min(280px,78vw)}
+.v-tools{display:flex;flex-direction:column;gap:8px}
+.v-tool{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--code-bg);color:var(--code-green);padding:9px 13px;border-radius:10px;white-space:nowrap}
+.v-tool .dim{color:var(--code-dim)}
+.v-booked{background:var(--surface);border:1.5px solid var(--teal);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);text-align:center;min-width:168px}
+.v-booked .big{font-family:"Sora",sans-serif;font-weight:800;font-size:19px;color:var(--teal)}
+.v-booked .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink2);margin-top:3px}
+.v-cal{display:grid;grid-template-columns:repeat(7,13px);gap:4px;justify-content:center;margin-bottom:11px}
+.v-cal i{width:13px;height:13px;border-radius:4px;background:var(--bg2);display:block}
+.v-cal i.on{background:var(--teal);animation:vizPop 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+@keyframes vizPop{0%,8%{transform:scale(.4)}16%,87%{transform:scale(1.25)}97%,100%{transform:scale(.4)}}
+.v-pcard{width:min(215px,72vw);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow-sm)}
+.v-pcard.hot{border-color:var(--violet);box-shadow:0 0 0 2px var(--accent-bg),var(--shadow-sm)}
+.v-pcard b{font-family:"Sora",sans-serif;font-size:15.5px;display:block}
+.v-pcard .line{height:8px;border-radius:99px;background:var(--bg2);margin-top:10px}
+.v-pcard .line.short{width:62%}
+.v-chip{display:inline-block;margin-top:13px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;padding:4px 9px;border-radius:7px;background:var(--teal-bg);color:var(--teal)}
+.v-chip.vio{background:var(--accent-bg);color:var(--violet-ink)}
+.v-flow{position:relative;display:flex;align-items:center;gap:clamp(8px,2.4vw,26px);flex-wrap:wrap;justify-content:center;width:100%}
+.v-node{background:#16213a;border:1px solid #33456b;border-radius:14px;padding:13px 16px;text-align:center;font-size:13.5px;font-weight:600;color:#e2e8f0;min-width:104px}
+.v-node small{display:block;font-weight:400;color:#94a3b8;font-size:11.5px;margin-top:2px}
+.v-node .v-tool{display:block;margin-top:6px;text-align:left}
+.v-node.tools{background:transparent;border:none;padding:0;min-width:0}
+.v-pulse{position:absolute;top:50%;left:2%;width:11px;height:11px;border-radius:50%;background:var(--code-green);box-shadow:0 0 14px var(--code-green);animation:vizTravel 5.6s ease-in-out infinite}
+@keyframes vizTravel{0%{left:2%;opacity:0}8%{opacity:1}82%{left:96%;opacity:1}92%,100%{left:96%;opacity:0}}
+.v-layers{display:flex;flex-direction:column;gap:7px;width:min(520px,88vw)}
+.v-layer{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;animation:vizLight 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.v-layer b{font-family:"Sora",sans-serif}
+.v-layer span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);text-align:right}
+@keyframes vizLight{0%,6%{border-color:var(--line);background:var(--surface);transform:none}14%,30%{border-color:var(--violet);background:var(--accent-bg);transform:translateX(6px)}42%,100%{border-color:var(--line);background:var(--surface);transform:none}}
+.v-ba{width:min(250px,78vw);border-radius:16px;padding:17px 19px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.v-ba h4{font-size:13px;font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
+.v-ba.before h4{color:#dc2626}.v-ba.after{border-color:var(--teal)}.v-ba.after h4{color:var(--teal)}
+.v-ba ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--ink2)}
+.v-ba li{padding:5px 0}
+.v-ba .x{color:#dc2626;font-weight:700}.v-ba .ok{color:var(--teal);font-weight:700}
+.v-skillcol{width:min(300px,84vw);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.v-skillcol b{font-family:"Sora",sans-serif;font-size:15.5px;display:block;margin-bottom:13px}
+.v-srow{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:12.5px;color:var(--ink2)}
+.v-srow .lab{width:118px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-sbar{flex:1;height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.v-sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet));transform-origin:left;animation:vizFill 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+@keyframes vizFill{0%{transform:scaleX(0)}22%,87%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.v-msg{width:min(340px,86vw);background:#16213a;border:1px solid #33456b;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.v-msg .to{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#94a3b8;margin-bottom:13px}
+.v-typing-line{height:10px;border-radius:99px;background:#26324d;margin-top:10px;transform-origin:left;animation:vizFill 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.v-send{display:inline-flex;align-items:center;gap:8px;margin-top:17px;background:var(--violet);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:11px;animation:vizSend 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+@keyframes vizSend{0%,55%{transform:none;filter:none}63%{transform:scale(.93)}72%,100%{transform:none;filter:brightness(1.15)}}
+.v-sent{text-align:center}
+.v-sent .ring{width:74px;height:74px;border-radius:50%;border:3px solid var(--teal);display:grid;place-items:center;font-size:32px;color:var(--code-green);margin:0 auto 11px;animation:vizPop 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.v-sent b{font-family:"Sora",sans-serif;color:#fff;display:block}
+.v-sent span{font-size:13px;color:#94a3b8}
+@media(max-width:700px){
+  .viz-scene{aspect-ratio:auto;min-height:230px;padding:20px 12px 24px;gap:12px}
+  .v-pcard{width:31%;padding:12px 10px}
+  .v-pcard b{font-size:13px}
+  .v-skillcol{width:48%;padding:13px 11px}
+  .v-skillcol b{font-size:13.5px}
+  .v-srow{gap:6px;font-size:11px}
+  .v-srow .lab{width:74px}
+  .v-ba{width:44%;padding:13px 12px}
+  .v-ba ul{font-size:12.5px}
+  .v-chat{width:min(250px,76vw)}
+  .v-booked{min-width:150px;padding:13px 14px}
+  .v-node{min-width:86px;padding:11px 10px;font-size:12.5px}
+  .v-arrow{transform:rotate(90deg)}
+  @keyframes vizNudge{0%,100%{opacity:.25}18%,82%{opacity:1}}
+  .v-pulse{display:none}
+  .v-layer span{display:none}
+}
+/* mini previews on home explore cards */
+.xviz{height:100px;border-radius:13px;background:linear-gradient(135deg,var(--surface2),var(--accent-bg));border:1px solid var(--line);margin-bottom:17px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px}
+.xviz .m-card{width:52px;height:56px;border-radius:9px;background:var(--surface);border:1px solid var(--line);padding:8px;animation:vizIn 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-card i{display:block;height:6px;border-radius:99px;background:var(--bg2);margin-bottom:6px}
+.xviz .m-card i:first-child{background:var(--violet);width:70%}
+.xviz .m-bub{border-radius:11px;padding:4px 9px;font-size:10.5px;line-height:1.3;font-family:"IBM Plex Mono",monospace;background:var(--surface);border:1px solid var(--line);animation:vizIn 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-bub.me{background:var(--violet);color:#fff;border-color:var(--violet)}
+.xviz .m-bub.tool{background:var(--code-bg);color:var(--code-green);border-color:var(--code-bg)}
+.xviz .m-stack{display:flex;flex-direction:column;gap:5px;width:78%}
+.xviz .m-layer{height:13px;border-radius:6px;background:var(--surface);border:1.5px solid var(--line);animation:vizLight 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-ba{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);animation:vizIn 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-ba .x{color:#dc2626}.xviz .m-ba .ok{color:var(--teal)}
+.xviz .m-bars{display:flex;flex-direction:column;gap:9px;width:80%}
+.xviz .m-bar{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.xviz .m-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet));transform-origin:left;animation:vizFill 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-env{width:104px;height:62px;border-radius:10px;background:var(--surface);border:1px solid var(--line);position:relative;animation:vizIn 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards}
+.xviz .m-env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,var(--line) 50%,transparent 51%),linear-gradient(to bottom left,transparent 49%,var(--line) 50%,transparent 51%)}
+.xviz .m-check{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-weight:800;animation:vizPop 5.6s ease-in-out infinite;animation-delay:calc(var(--d,0s)*.55);animation-fill-mode:backwards;background:var(--surface)}
+@media (prefers-reduced-motion: reduce){
+  .va,.v-arrow,.v-cal i.on,.v-layer,.v-sbar i,.v-typing-line,.v-send,.v-sent .ring,.v-pulse,
+  .xviz .m-card,.xviz .m-bub,.xviz .m-layer,.xviz .m-ba,.xviz .m-bar i,.xviz .m-env,.xviz .m-check{animation:none!important}
+  .v-pulse{display:none}
+}
 </style>
 </head>
 <body>
@@ -407,6 +515,9 @@ footer ul a.active{color:var(--violet-ink)}
         <a class="btn" href="https://ai-chatbot-site-tawny.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
       </div>
 
+
+      <figure class="viz"><div class="viz-scene" role="img" aria-label="Animated preview: a customer asks the AI assistant for a Saturday haircut, the assistant checks availability with a tool call, creates the booking, and the calendar slot is confirmed."><div aria-hidden="true" style="display:contents"><div class="v-chat"><div class="v-bubble me va" style="--d:.2s">Haircut Saturday, 10:30?</div><div class="v-bubble ai va" style="--d:1.5s">Checking the real diary…</div></div><span class="v-arrow" style="--d:2.2s" aria-hidden="true">→</span><div class="v-tools"><span class="v-tool va" style="--d:2.5s">getAvailability<span class="dim">(Sat)</span> ✓</span><span class="v-tool va" style="--d:3.3s">createBooking<span class="dim">(10:30)</span> ✓</span></div><span class="v-arrow" style="--d:3.9s" aria-hidden="true">→</span><div class="v-booked va" style="--d:4.2s"><div class="v-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:4.5s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="big">Booked ✓</div><div class="when">Saturday · 10:30 AM</div></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — the AI checks the diary and books the slot</figcaption></figure>
+
       <div class="proof" aria-label="Proof points">
         <div><b>650+</b><span>automated tests (Jest + React Testing Library) as of the last verified push</span></div>
         <div><b>Tool-calling AI</b><span>services, availability &amp; booking tools — server-validated, never free-styled</span></div>
@@ -421,15 +532,15 @@ footer ul a.active{color:var(--violet-ink)}
       <div class="sec-head">
         <p class="kicker">Explore</p>
         <h2 id="exploreH">Pick a page — each one stands on its own</h2>
-        <p>No endless scroll. Every page below has its own link you can share, and the header and footer take you anywhere from anywhere.</p>
+        <p>No endless scroll. Each card previews what its page does, and every page has its own link you can share, and the header and footer take you anywhere from anywhere.</p>
       </div>
       <div class="explore">
-        <a class="xcard" href="#/projects"><span class="num">01 · PROJECTS</span><h3>Projects</h3><p>Lumen Hair Studio in full — booking, accounts, shop, dashboard — plus SwiftFix Plumbing and public work.</p><span class="go">View projects →</span></a>
-        <a class="xcard" href="#/ai-engineering"><span class="num">02 · AI ENGINEERING</span><h3>AI Engineering</h3><p>Step through a booking conversation with the tool calls exposed, then see the eval coverage behind it.</p><span class="go">See the AI work →</span></a>
-        <a class="xcard" href="#/architecture"><span class="num">03 · ARCHITECTURE</span><h3>Architecture</h3><p>An interactive layer-by-layer explorer: React UI, API routes, AI tools, Supabase, Stripe &amp; Vercel.</p><span class="go">Explore the system →</span></a>
-        <a class="xcard" href="#/case-studies"><span class="num">04 · CASE STUDIES</span><h3>Case Studies</h3><p>Three decisions I'd defend in a design review — grounding, privilege boundaries, productizing.</p><span class="go">Read the cases →</span></a>
-        <a class="xcard" href="#/skills"><span class="num">05 · SKILLS</span><h3>Skills</h3><p>Two tracks, labelled by evidence: shipped in production vs. built &amp; tested. No keyword stuffing.</p><span class="go">Check the matrix →</span></a>
-        <a class="xcard" href="#/contact"><span class="num">06 · CONTACT</span><h3>Contact</h3><p>GitHub, the live product, and what I'm looking for next — roles and client work.</p><span class="go">Get in touch →</span></a>
+        <a class="xcard" href="#/projects"><div class="xviz" aria-hidden="true"><span class="m-card" style="--d:.2s"><i></i><i></i><i></i></span><span class="m-card" style="--d:1s"><i></i><i></i><i></i></span><span class="m-card" style="--d:1.8s"><i></i><i></i><i></i></span></div><span class="num">01 · PROJECTS</span><h3>Projects</h3><p>Lumen Hair Studio in full — booking, accounts, shop, dashboard — plus SwiftFix Plumbing and public work.</p><span class="go">View projects →</span></a>
+        <a class="xcard" href="#/ai-engineering"><div class="xviz" aria-hidden="true" style="flex-direction:column;align-items:stretch"><span class="m-bub me" style="--d:.2s;align-self:flex-end">Sat 10:30?</span><span class="m-bub tool" style="--d:1.2s;align-self:flex-start">getAvailability ✓</span><span class="m-bub" style="--d:2.2s;align-self:flex-start">Booked ✓</span></div><span class="num">02 · AI ENGINEERING</span><h3>AI Engineering</h3><p>Step through a booking conversation with the tool calls exposed, then see the eval coverage behind it.</p><span class="go">See the AI work →</span></a>
+        <a class="xcard" href="#/architecture"><div class="xviz" aria-hidden="true"><div class="m-stack"><span class="m-layer" style="--d:0.20s"></span><span class="m-layer" style="--d:0.90s"></span><span class="m-layer" style="--d:1.60s"></span><span class="m-layer" style="--d:2.30s"></span></div></div><span class="num">03 · ARCHITECTURE</span><h3>Architecture</h3><p>An interactive layer-by-layer explorer: React UI, API routes, AI tools, Supabase, Stripe &amp; Vercel.</p><span class="go">Explore the system →</span></a>
+        <a class="xcard" href="#/case-studies"><div class="xviz" aria-hidden="true"><span class="m-ba" style="--d:.2s"><span class="x">✗</span> before</span><span aria-hidden="true" style="color:var(--muted)">→</span><span class="m-ba" style="--d:1.6s"><span class="ok">✓</span> after</span></div><span class="num">04 · CASE STUDIES</span><h3>Case Studies</h3><p>Three decisions I'd defend in a design review — grounding, privilege boundaries, productizing.</p><span class="go">Read the cases →</span></a>
+        <a class="xcard" href="#/skills"><div class="xviz" aria-hidden="true"><div class="m-bars"><span class="m-bar"><i style="width:100%;--d:0.20s"></i></span><span class="m-bar"><i style="width:84%;--d:0.70s"></i></span><span class="m-bar"><i style="width:94%;--d:1.20s"></i></span></div></div><span class="num">05 · SKILLS</span><h3>Skills</h3><p>Two tracks, labelled by evidence: shipped in production vs. built &amp; tested. No keyword stuffing.</p><span class="go">Check the matrix →</span></a>
+        <a class="xcard" href="#/contact"><div class="xviz" aria-hidden="true"><span class="m-env" style="--d:.2s"></span><span aria-hidden="true" style="color:var(--muted)">→</span><span class="m-check" style="--d:1.8s">✓</span></div><span class="num">06 · CONTACT</span><h3>Contact</h3><p>GitHub, the live product, and what I'm looking for next — roles and client work.</p><span class="go">Get in touch →</span></a>
       </div>
     </div>
   </section>
@@ -504,6 +615,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">Projects</p>
     <h1 tabindex="-1">Built, shipped, and running in production</h1>
     <p class="sub">One platform, proven in two niches — plus the public sites built on top of it. Start with the live demo, then read how it's put together.</p>
+      <figure class="viz"><div class="viz-scene" role="img" aria-label="Animated preview: three project cards appear in turn — Lumen Hair Studio live demo, SwiftFix Plumbing as the second niche, and the public offering sites."><div aria-hidden="true" style="display:contents"><div class="v-pcard hot va" style="--d:.2s"><b>Lumen Hair Studio</b><div class="line"></div><div class="line short"></div><span class="v-chip">● LIVE DEMO</span></div><div class="v-pcard va" style="--d:1.1s"><b>SwiftFix Plumbing</b><div class="line"></div><div class="line short"></div><span class="v-chip vio">2ND NICHE</span></div><div class="v-pcard va" style="--d:2s"><b>Offering sites</b><div class="line"></div><div class="line short"></div><span class="v-chip vio">PUBLIC ON GITHUB</span></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — one platform, proven across projects</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
@@ -598,6 +710,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">AI Engineering</p>
     <h1 tabindex="-1">An assistant that books — and knows its limits</h1>
     <p class="sub">A faithful simulation of the production flow, including the tool calls underneath and what happens when someone asks for something out of scope. Press play and step through it.</p>
+      <figure class="viz dark"><div class="viz-scene" role="img" aria-label="Animated preview: a customer message flows to the assistant, which calls the getServices, getAvailability and createBooking tools in sequence, ending in a server-validated booking."><div aria-hidden="true" style="display:contents"><div class="v-flow"><span class="v-pulse" aria-hidden="true"></span><div class="v-node va" style="--d:.2s">Customer<small>“Sat 10:30?”</small></div><span class="v-arrow" style="--d:.9s" aria-hidden="true">→</span><div class="v-node va" style="--d:1.2s">Assistant<small>temperature 0</small></div><span class="v-arrow" style="--d:1.9s" aria-hidden="true">→</span><div class="v-node tools"><span class="v-tool va" style="--d:2.2s">getServices ✓</span><span class="v-tool va" style="--d:2.9s">getAvailability ✓</span><span class="v-tool va" style="--d:3.6s">createBooking ✓</span></div><span class="v-arrow" style="--d:4.2s" aria-hidden="true">→</span><div class="v-node va" style="--d:4.5s">Booked ✓<small>server-validated</small></div></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — every answer goes through a tool call</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
@@ -658,6 +771,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">Architecture explorer</p>
     <h1 tabindex="-1">How the system fits together</h1>
     <p class="sub">Select a layer to see what it does, what I built there, and the decisions that keep the AI honest. Keyboard: tab to a layer, press Enter.</p>
+      <figure class="viz"><div class="viz-scene" role="img" aria-label="Animated preview: the five system layers light up in sequence — React UI, API routes, AI tool layer, Supabase, then Stripe and Vercel."><div aria-hidden="true" style="display:contents"><div class="v-layers"><div class="v-layer" style="--d:0.20s"><b>React UI</b><span>Next.js · TypeScript</span></div><div class="v-layer" style="--d:1.05s"><b>API routes</b><span>validation boundary</span></div><div class="v-layer" style="--d:1.90s"><b>AI tool layer</b><span>typed tools</span></div><div class="v-layer" style="--d:2.75s"><b>Supabase</b><span>Postgres · Auth · RLS</span></div><div class="v-layer" style="--d:3.60s"><b>Stripe &amp; Vercel</b><span>payments · CI/CD</span></div></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — the five layers, top to bottom</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
@@ -698,6 +812,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">Engineering case studies</p>
     <h1 tabindex="-1">Decisions I'd defend in a design review</h1>
     <p class="sub">Problem, decision, trade-off, result — the three calls that shaped the platform, and the delivery process behind them.</p>
+      <figure class="viz"><div class="viz-scene" role="img" aria-label="Animated preview: a before card listing invented prices, privilege-leak risk and a one-off site transforms into an after card with grounded answers, enforced roles, a reused platform, 650 plus tests and passing evals."><div aria-hidden="true" style="display:contents"><div class="v-ba before va" style="--d:.2s"><h4>Before</h4><ul><li><span class="x">✗</span> Chatbot invents prices</li><li><span class="x">✗</span> Privilege-leak risk</li><li><span class="x">✗</span> One-off salon site</li></ul></div><span class="v-arrow" style="--d:1.8s" aria-hidden="true">→</span><div class="v-ba after va" style="--d:2.2s"><h4>After</h4><ul><li><span class="ok">✓</span> Grounded, tool-only answers</li><li><span class="ok">✓</span> Roles enforced everywhere</li><li><span class="ok">✓</span> Platform reused in plumbing</li></ul><span class="v-chip">650+ TESTS · EVALS PASSING</span></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — problem in, decision out</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
@@ -764,6 +879,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">Skills matrix</p>
     <h1 tabindex="-1">Two tracks, one engineer</h1>
     <p class="sub">Every skill below is labelled by evidence: <strong>Shipped</strong> means it's live in the production Lumen platform; <strong>Built &amp; tested</strong> means implemented and covered by tests or evals. No keyword stuffing. Use the role toggle on the <a href="#/home">home page</a> to highlight a track.</p>
+      <figure class="viz"><div class="viz-scene" role="img" aria-label="Animated preview: skill bars fill in two columns, AI Product Engineering and React Full-Stack, mirroring the evidence-labelled matrix below."><div aria-hidden="true" style="display:contents"><div class="v-skillcol va" style="--d:0.2s"><b>AI Product Engineering</b><div class="v-srow"><span class="lab">Tool-calling</span><span class="v-sbar"><i style="width:100%;--d:0.50s"></i></span></div><div class="v-srow"><span class="lab">Grounding</span><span class="v-sbar"><i style="width:100%;--d:0.95s"></i></span></div><div class="v-srow"><span class="lab">Evals</span><span class="v-sbar"><i style="width:82%;--d:1.40s"></i></span></div></div><div class="v-skillcol va" style="--d:1.0s"><b>React / Full-Stack</b><div class="v-srow"><span class="lab">React · Next.js</span><span class="v-sbar"><i style="width:100%;--d:1.30s"></i></span></div><div class="v-srow"><span class="lab">Supabase · RLS</span><span class="v-sbar"><i style="width:100%;--d:1.75s"></i></span></div><div class="v-srow"><span class="lab">Testing · CI</span><span class="v-sbar"><i style="width:92%;--d:2.20s"></i></span></div></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — two tracks, labelled by evidence below</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
@@ -807,6 +923,7 @@ footer ul a.active{color:var(--violet-ink)}
     <p class="kicker">Contact</p>
     <h1 tabindex="-1">Let's talk about what you're building</h1>
     <p class="sub">The fastest way to evaluate me is to click around the live demo and browse the public work. Anything not filled in yet is marked clearly — no invented details.</p>
+      <figure class="viz dark"><div class="viz-scene" role="img" aria-label="Animated preview: a message is typed, the send button is pressed, and a confirmation check appears."><div aria-hidden="true" style="display:contents"><div class="v-msg va" style="--d:.2s"><p class="to">TO: S · stevenleefa</p><div class="v-typing-line" style="width:88%;--d:.6s"></div><div class="v-typing-line" style="width:72%;--d:1.2s"></div><div class="v-typing-line" style="width:52%;--d:1.8s"></div><span class="v-send" style="--d:2.6s">Send message →</span></div><span class="v-arrow" style="--d:3.4s" aria-hidden="true">→</span><div class="v-sent va" style="--d:3.8s"><div class="ring" style="--d:3.9s">✓</div><b>Message sent</b><span>GitHub &amp; live demo below</span></div></div></div><figcaption><span class="play" aria-hidden="true"></span>Looping preview — say hello, start with the work</figcaption></figure>
   </div></div>
 
   <section class="block"><div class="wrap">
